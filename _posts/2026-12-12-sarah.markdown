@@ -1,0 +1,22 @@
+---
+layout: post
+title: "Sarah - Videos"
+date: 2026-12-1212 12:00:00 +0200
+categories: [selbstaendigkeit]
+tags: [hausarbeit, geraete]
+---
+
+## Wie - Was - Wo - Warum
+
+
+{% assign heatpump_images = site.static_files | where_exp: "file", "file.path contains 'images/sarah'" | where_exp: "file", "file.extname == '.mp4'" | sort: "name" %}
+
+<div class="gallery">
+{% for image in heatpump_images %}
+  <div class="gallery-item">
+    <a href="{{ site.baseurl }}{{ image.path }}">
+      <img src="{{ site.baseurl }}{{ image.path }}" alt="{{ image.name }}">{{ image.name }}
+    </a>
+  </div>
+{% endfor %}
+</div>
